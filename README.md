@@ -1,6 +1,6 @@
 # HarrisDNS
 
-A privacy-conscious, filter-capable DNS resolver prototype. The initial release is a **local-only lab** built around the official AdGuard Home container image, pinned to stable release `v1.0.3`.
+A privacy-conscious, filter-capable DNS resolver prototype. The initial release is a **local-only lab** built around the official AdGuard Home container image, pinned to stable release `v1.0.3` by its multi-platform OCI image digest.
 
 > **Not a public DNS service yet.** No public resolver endpoint, hostname, uptime, or security certification is claimed. Compose binds published ports to 127.0.0.1 only.
 
