@@ -1,7 +1,7 @@
 services:
   adguardhome:
     # Pin the stable release; review upstream release notes before changing this tag.
-    image: adguard/adguardhome:v1.0.3
+    image: adguard/adguardhome:v1.0.3@sha256:3b4649c9b1488ba0f4aca57c9a054bf70af1d712d34accd061c7d6fb7e450eb5
     container_name: harrisdns-adguardhome
     restart: unless-stopped
     ports:
