@@ -30,3 +30,6 @@ The live check requires Docker and dig. tests/acceptance.rattle is a human-reada
 
 ## Status
 Static safety tests run in GitHub Actions. Live DNS and performance validation remain pending until a DNS runtime is available. Public deployment is NOT READY.
+
+## Cloud hosting decision
+Stage 7 feasibility review is documented in [the hosting decision](docs/CLOUD_HOSTING_DECISION.md) and [Android-first deployment runbook](docs/CLOUD_DEPLOYMENT_RUNBOOK.md). Oracle Cloud Always Free is the best candidate for a controlled VM proof of concept, but it requires owner-side account verification and home-region capacity; free-tier capacity can be reclaimed and is not an uptime SLA. Render Free Web Services are HTTP-oriented and unsuitable for arbitrary DNS UDP/TCP ingress. No VM or public DNS endpoint has been provisioned. Do not expose an unrestricted recursive resolver.
