@@ -24,7 +24,7 @@ class ProjectSafetyTests(unittest.TestCase):
     def test_container_image_is_version_pinned(self):
         self.assertRegex(
             self.compose,
-            r"(?m)^\s*image:\s*adguard/adguardhome:v[0-9]+\.[0-9]+\.[0-9]+\s*$",
+            r"(?m)^\s*image:\s*adguard/adguardhome:v[0-9]+\.[0-9]+\.[0-9]+@sha256:[a-f0-9]{64}\s*$",
         )
         self.assertNotRegex(self.compose, r"(?m)^\s*image:.*:latest\s*$")
 
