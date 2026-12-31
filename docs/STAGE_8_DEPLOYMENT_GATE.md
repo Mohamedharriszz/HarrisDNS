@@ -5,9 +5,9 @@
 ## A. Source and image provenance
 
 - [x] Use the official AdGuard Home container image.
-- [x] Pin a stable release tag instead of the mutable `latest` tag.
+- [x] Pin a stable release tag and immutable multi-platform OCI index digest instead of the mutable `latest` tag.
 - [ ] Before each upgrade, review upstream release notes and security advisories.
-- [ ] Pull and inspect the image on the target host; record the resolved multi-platform digest in the deployment record.
+- [x] Record the selected upstream multi-platform index digest; verify the pulled platform-specific child manifest on the target host.
 - [ ] Test upgrades against a backup before production rollout.
 
 The Compose file currently pins `adguard/adguardhome:v1.0.3`. The upstream Docker Hub tag listing identifies v1.0.3 as the current stable release at the time this decision was made; the beta tag is intentionally not selected. Re-check the upstream tag listing before a future deployment or upgrade:
