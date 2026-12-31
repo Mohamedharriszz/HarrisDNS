@@ -30,3 +30,5 @@ jobs:
           assert "adguardhome" in data["services"]
           print("Compose YAML valid")
           PY
+      - name: Validate Docker Compose model
+        run: docker compose config --quiet
