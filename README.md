@@ -1,0 +1,32 @@
+# HarrisDNS
+
+A privacy-conscious, filter-capable DNS resolver prototype. The initial release is a **local-only lab** built around AdGuard Home.
+
+> **Not a public DNS service yet.** No public resolver endpoint, hostname, uptime, or security certification is claimed. Compose binds published ports to 127.0.0.1 only.
+
+## Architecture
+Client -> local AdGuard Home -> configured upstream recursive resolver.
+
+## Local quick start
+Requires Docker Engine/Desktop:
+```bash
+docker compose up -d
+```
+Open http://127.0.0.1:3000 for setup; after setup use http://127.0.0.1:3001. DNS is published only on 127.0.0.1:5353 TCP/UDP.
+
+## Safety
+- Do not change loopback bindings or forward router ports.
+- No public open recursion, DoT or DoH endpoint is configured.
+- Set short query-log retention.
+- Review blocklists and maintain an allowlist.
+- Public service requires a stable DNS-capable host, domain, TLS, firewall, abuse protection, monitoring and operations.
+
+## Validation
+```bash
+python -m unittest discover -s tests -v
+python scripts/live_dns_check.py
+```
+The live check requires Docker and dig. tests/acceptance.rattle is a human-readable Rattle-style test contract, not an executable Rattle runner.
+
+## Status
+Static safety tests run in GitHub Actions. Live DNS and performance validation remain pending until a DNS runtime is available. Public deployment is NOT READY.
